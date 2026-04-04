@@ -8,6 +8,7 @@ const CATEGORIES: Category[] = ["Alle", "Konzentration", "Rückruf", "Impulskont
 
 const STORAGE_KEY = 'spintrain_progress'
 const DARKMODE_KEY = 'spintrain_darkmode'
+const USED_EXERCISES_KEY = 'spintrain_used_exercises'
 
 type Progress = { [exerciseId: string]: number }
 
@@ -23,12 +24,25 @@ function saveProgress(progress: Progress) {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(progress))
 }
 
+function loadUsedExercises(): string[] {
+  try {
+    return JSON.parse(localStorage.getItem(USED_EXERCISES_KEY) || '[]')
+  } catch {
+    return []
+  }
+}
+
+function saveUsedExercises(ids: string[]) {
+  localStorage.setItem(USED_EXERCISES_KEY, JSON.stringify(ids))
+}
+
 export default function App() {
   const [darkMode, setDarkMode] = useState(() => {
     return localStorage.getItem(DARKMODE_KEY) === 'true'
   })
   const [category, setCategory] = useState<Category>('Alle')
   const [progress, setProgress] = useState<Progress>(loadProgress)
+  const [usedExerciseIds, setUsedExerciseIds] = useState<string[]>(loadUsedExercises)
   const [spinning, setSpinning] = useState(false)
   const [selectedExercise, setSelectedExercise] = useState<Exercise | null>(null)
   const [showDetail, setShowDetail] = useState(false)
@@ -51,8 +65,20 @@ export default function App() {
 
   const spin = useCallback(() => {
     if (spinning) return
-    const pool = getFilteredExercises()
-    if (pool.length === 0) return
+    const allFiltered = getFilteredExercises()
+    if (allFiltered.length === 0) return
+
+    // Determine available pool: filtered exercises not yet used in this round
+    let currentUsed = usedExerciseIds
+    let pool = allFiltered.filter(e => !currentUsed.includes(e.id))
+
+    // If all exercises in the current filter have been done, start a new round
+    if (pool.length === 0) {
+      currentUsed = []
+      setUsedExerciseIds([])
+      saveUsedExercises([])
+      pool = allFiltered
+    }
 
     const target = pool[Math.floor(Math.random() * pool.length)]
     setSelectedExercise(null)
@@ -85,11 +111,14 @@ export default function App() {
         setReelOffset(finalOffset)
         setSpinning(false)
         setSelectedExercise(target)
+        const newUsed = [...currentUsed, target.id]
+        setUsedExerciseIds(newUsed)
+        saveUsedExercises(newUsed)
       }
     }
 
     animRef.current = requestAnimationFrame(animate)
-  }, [spinning, getFilteredExercises])
+  }, [spinning, getFilteredExercises, usedExerciseIds])
 
   useEffect(() => {
     return () => {
@@ -111,6 +140,9 @@ export default function App() {
   const currentStage = selectedExercise?.stages[currentStageIndex]
   const isLastStage = selectedExercise ? currentStageIndex >= selectedExercise.stages.length - 1 : false
 
+  const filteredExercises = getFilteredExercises()
+  const remainingInPool = filteredExercises.filter(e => !usedExerciseIds.includes(e.id)).length
+
   return (
     <div className="app">
       <header className="header">
@@ -130,6 +162,10 @@ export default function App() {
             {cat}
           </button>
         ))}
+      </div>
+
+      <div className="pool-status" aria-label={`${remainingInPool} von ${filteredExercises.length} Übungen verfügbar`}>
+        🎯 {remainingInPool} von {filteredExercises.length} Übungen verfügbar
       </div>
 
       <main className="main">
