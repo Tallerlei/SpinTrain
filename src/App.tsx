@@ -2,6 +2,7 @@ import { useState, useEffect, useCallback, useRef } from 'react'
 import { exercises, type Exercise } from './data/exercises'
 import './App.css'
 
+type Screen = 'main' | 'detail' | 'settings'
 type Category = "Alle" | "Konzentration" | "Rückruf" | "Impulskontrolle" | "Entspannung" | "Gymtricks" | "Leinenführigkeit"
 
 const CATEGORIES: Category[] = ["Alle", "Konzentration", "Rückruf", "Impulskontrolle", "Entspannung", "Gymtricks", "Leinenführigkeit"]
@@ -9,6 +10,9 @@ const CATEGORIES: Category[] = ["Alle", "Konzentration", "Rückruf", "Impulskont
 const STORAGE_KEY = 'spintrain_progress'
 const DARKMODE_KEY = 'spintrain_darkmode'
 const USED_EXERCISES_KEY = 'spintrain_used_exercises'
+
+const ITEM_HEIGHT = 44
+const SPIN_DURATION = 3000
 
 type Progress = { [exerciseId: string]: number }
 
@@ -37,6 +41,7 @@ function saveUsedExercises(ids: string[]) {
 }
 
 export default function App() {
+  const [screen, setScreen] = useState<Screen>('main')
   const [darkMode, setDarkMode] = useState(() => {
     return localStorage.getItem(DARKMODE_KEY) === 'true'
   })
@@ -45,13 +50,10 @@ export default function App() {
   const [usedExerciseIds, setUsedExerciseIds] = useState<string[]>(loadUsedExercises)
   const [spinning, setSpinning] = useState(false)
   const [selectedExercise, setSelectedExercise] = useState<Exercise | null>(null)
-  const [showDetail, setShowDetail] = useState(false)
   const [reelItems, setReelItems] = useState<string[]>([])
   const [reelOffset, setReelOffset] = useState(0)
   const animRef = useRef<number | null>(null)
   const startTimeRef = useRef<number>(0)
-  const ITEM_HEIGHT = 60
-  const SPIN_DURATION = 5000
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', darkMode ? 'dark' : 'light')
@@ -68,11 +70,9 @@ export default function App() {
     const allFiltered = getFilteredExercises()
     if (allFiltered.length === 0) return
 
-    // Determine available pool: filtered exercises not yet used in this round
     let currentUsed = usedExerciseIds
     let pool = allFiltered.filter(e => !currentUsed.includes(e.id))
 
-    // If all exercises in the current filter have been done, start a new round
     if (pool.length === 0) {
       currentUsed = []
       setUsedExerciseIds([])
@@ -82,8 +82,8 @@ export default function App() {
 
     const target = pool[Math.floor(Math.random() * pool.length)]
     setSelectedExercise(null)
-    setShowDetail(false)
     setSpinning(true)
+    setScreen('main')
 
     const reel: string[] = []
     for (let i = 0; i < 30; i++) {
@@ -94,7 +94,7 @@ export default function App() {
     setReelOffset(0)
 
     const totalItems = reel.length
-    const finalOffset = (totalItems - 2) * ITEM_HEIGHT
+    const finalOffset = (totalItems - 1) * ITEM_HEIGHT
 
     startTimeRef.current = performance.now()
 
@@ -136,68 +136,59 @@ export default function App() {
     }
   }, [selectedExercise, progress])
 
-  const currentStageIndex = selectedExercise ? (progress[selectedExercise.id] ?? 0) : 0
-  const currentStage = selectedExercise?.stages[currentStageIndex]
-  const isLastStage = selectedExercise ? currentStageIndex >= selectedExercise.stages.length - 1 : false
-
   const filteredExercises = getFilteredExercises()
   const remainingInPool = filteredExercises.filter(e => !usedExerciseIds.includes(e.id)).length
 
-  return (
-    <div className="app">
-      <header className="header">
-        <h1 className="logo">🐾 SpinTrain</h1>
-        <button className="darkmode-btn" onClick={() => setDarkMode(d => !d)}>
-          {darkMode ? '☀️' : '🌙'}
-        </button>
-      </header>
-
-      <div className="filters">
-        {CATEGORIES.map(cat => (
-          <button
-            key={cat}
-            className={`filter-chip ${category === cat ? 'active' : ''}`}
-            onClick={() => setCategory(cat)}
-          >
-            {cat}
+  // ---- SETTINGS SCREEN ----
+  if (screen === 'settings') {
+    return (
+      <div className="app">
+        <header className="header">
+          <button className="back-btn" onClick={() => setScreen('main')}>←</button>
+          <h1 className="logo">Einstellungen</h1>
+          <button className="darkmode-btn" onClick={() => setDarkMode(d => !d)}>
+            {darkMode ? '☀️' : '🌙'}
           </button>
-        ))}
-      </div>
-
-      <div className="pool-status" aria-label={`${remainingInPool} von ${filteredExercises.length} Übungen verfügbar`}>
-        🎯 {remainingInPool} von {filteredExercises.length} Übungen verfügbar
-      </div>
-
-      <main className="main">
-        <div className="reel-container">
-          <div className="reel-window">
-            <div
-              className="reel-track"
-              style={{ transform: `translateY(-${reelOffset}px)` }}
-            >
-              {reelItems.length > 0 ? reelItems.map((name, i) => (
-                <div key={i} className="reel-item">{name}</div>
-              )) : (
-                <>
-                  <div className="reel-item reel-placeholder">Konzentration</div>
-                  <div className="reel-item reel-placeholder">Impulskontrolle</div>
-                  <div className="reel-item reel-placeholder">Gymtricks</div>
-                </>
-              )}
+        </header>
+        <div className="settings-content">
+          <section className="settings-section">
+            <h2 className="settings-label">Kategorie</h2>
+            <div className="filters">
+              {CATEGORIES.map(cat => (
+                <button
+                  key={cat}
+                  className={`filter-chip ${category === cat ? 'active' : ''}`}
+                  onClick={() => setCategory(cat)}
+                >
+                  {cat}
+                </button>
+              ))}
             </div>
-          </div>
+          </section>
+          <section className="settings-section">
+            <div className="pool-status">
+              🎯 {remainingInPool} von {filteredExercises.length} Übungen verfügbar
+            </div>
+          </section>
         </div>
+      </div>
+    )
+  }
 
-        <button
-          className={`spin-btn ${spinning ? 'spinning' : ''} ${!spinning && !selectedExercise ? 'idle' : ''}`}
-          onClick={spin}
-          disabled={spinning}
-        >
-          {spinning ? '⏳' : '🎰'}
-          <span>{spinning ? 'Dreht...' : 'DREHEN!'}</span>
-        </button>
+  // ---- DETAIL SCREEN ----
+  if (screen === 'detail' && selectedExercise) {
+    const currentStageIndex = progress[selectedExercise.id] ?? 0
+    const currentStage = selectedExercise.stages[currentStageIndex]
+    const isLastStage = currentStageIndex >= selectedExercise.stages.length - 1
 
-        {selectedExercise && !spinning && (
+    return (
+      <div className="app">
+        <header className="header">
+          <button className="back-btn" onClick={() => setScreen('main')}>←</button>
+          <h1 className="logo">🐾 SpinTrain</h1>
+          <button className="settings-btn" onClick={() => setScreen('settings')}>⚙️</button>
+        </header>
+        <main className="main detail-main">
           <div className="exercise-card">
             <div className="exercise-header">
               <span className="exercise-icon">{selectedExercise.icon}</span>
@@ -220,18 +211,9 @@ export default function App() {
               {currentStage?.name} ({currentStageIndex + 1}/{selectedExercise.stages.length})
             </div>
 
-            <button
-              className="detail-toggle"
-              onClick={() => setShowDetail(d => !d)}
-            >
-              {showDetail ? '▲ Beschreibung verbergen' : '▼ Beschreibung anzeigen'}
-            </button>
-
-            {showDetail && (
-              <div className="stage-description">
-                {currentStage?.description}
-              </div>
-            )}
+            <div className="stage-description">
+              {currentStage?.description}
+            </div>
 
             <div className="action-buttons">
               {!isLastStage && (
@@ -247,6 +229,53 @@ export default function App() {
               </button>
             </div>
           </div>
+        </main>
+      </div>
+    )
+  }
+
+  // ---- MAIN SCREEN ----
+  return (
+    <div className="app">
+      <header className="header">
+        <h1 className="logo">🐾 SpinTrain</h1>
+        <button className="settings-btn" onClick={() => setScreen('settings')}>⚙️</button>
+      </header>
+
+      <main className="main">
+        <button
+          className={`spin-btn ${spinning ? 'spinning' : ''} ${!spinning && !selectedExercise ? 'idle' : ''}`}
+          onClick={spin}
+          disabled={spinning}
+        >
+          {spinning ? (
+            <div className="btn-reel-window">
+              <div
+                className="btn-reel-track"
+                style={{ transform: `translateY(-${reelOffset}px)` }}
+              >
+                {reelItems.map((name, i) => (
+                  <div key={i} className="btn-reel-item">{name}</div>
+                ))}
+              </div>
+            </div>
+          ) : selectedExercise ? (
+            <span className="btn-selected-name">{selectedExercise.name}</span>
+          ) : (
+            <>
+              <span className="btn-icon">🎰</span>
+              <span className="btn-label">DREHEN!</span>
+            </>
+          )}
+        </button>
+
+        {selectedExercise && !spinning && (
+          <button
+            className="details-btn"
+            onClick={() => setScreen('detail')}
+          >
+            📋 Details anzeigen
+          </button>
         )}
       </main>
     </div>
