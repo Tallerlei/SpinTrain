@@ -2,9 +2,9 @@ import { useState, useEffect, useCallback, useRef } from 'react'
 import { exercises, type Exercise } from './data/exercises'
 import './App.css'
 
-type Category = "Alle" | "Suchspiele" | "Impulskontrolle" | "Kommando" | "Tricks" | "Körper"
+type Category = "Alle" | "Konzentration" | "Rückruf" | "Impulskontrolle" | "Entspannung" | "Gymtricks" | "Leinenführigkeit"
 
-const CATEGORIES: Category[] = ["Alle", "Suchspiele", "Impulskontrolle", "Kommando", "Tricks", "Körper"]
+const CATEGORIES: Category[] = ["Alle", "Konzentration", "Rückruf", "Impulskontrolle", "Entspannung", "Gymtricks", "Leinenführigkeit"]
 
 const STORAGE_KEY = 'spintrain_progress'
 const DARKMODE_KEY = 'spintrain_darkmode'
@@ -143,9 +143,9 @@ export default function App() {
                 <div key={i} className="reel-item">{name}</div>
               )) : (
                 <>
-                  <div className="reel-item reel-placeholder">Suchspiele</div>
-                  <div className="reel-item reel-placeholder">Kommando</div>
-                  <div className="reel-item reel-placeholder">Tricks</div>
+                  <div className="reel-item reel-placeholder">Konzentration</div>
+                  <div className="reel-item reel-placeholder">Impulskontrolle</div>
+                  <div className="reel-item reel-placeholder">Gymtricks</div>
                 </>
               )}
             </div>
