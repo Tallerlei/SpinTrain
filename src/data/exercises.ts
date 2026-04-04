@@ -6,212 +6,321 @@ export interface Stage {
 export interface Exercise {
   id: string;
   name: string;
-  category: "Suchspiele" | "Impulskontrolle" | "Kommando" | "Tricks" | "Körper";
+  category: "Konzentration" | "Rückruf" | "Impulskontrolle" | "Entspannung" | "Gymtricks" | "Leinenführigkeit";
   icon: string;
   stages: Stage[];
 }
 
 export const exercises: Exercise[] = [
+  // ─── Konzentration & Blickkontakt ───────────────────────────────────────────
   {
-    id: "schnueffelmatte",
-    name: "Schnüffelmatte",
-    category: "Suchspiele",
-    icon: "🐽",
+    id: "schau-mich-an",
+    name: "Schau mich an",
+    category: "Konzentration",
+    icon: "👁️",
     stages: [
-      { name: "Aufbau", description: "Lege einige Leckerlis offen auf die Schnüffelmatte, damit dein Hund das Konzept versteht. Lass ihn die Matte frei erkunden." },
-      { name: "Stufe 1", description: "Verstecke die Leckerlis leicht unter den Fasern der Matte. Gib das Signal 'Such!' und lasse deinen Hund suchen." },
-      { name: "Stufe 2", description: "Verstecke die Leckerlis tiefer in der Matte. Erhöhe die Anzahl der Verstecke auf 5–8 Stück." },
-      { name: "Meister", description: "Streue kleine Leckerlistückchen gleichmäßig in der Matte. Dein Hund soll alle finden, ohne etwas zu übersehen. Zeitlimit: 2 Minuten." }
+      {
+        name: "Aufbau (zu Hause)",
+        description: "Steh ruhig mit deinem Hund im Zimmer. Warte, bis er dich von sich aus anschaut. Sobald Blickkontakt entsteht → Markerwort (\"Ja!\" oder Klick) + Leckerli. Keine Wortsignale nötig – du wartest nur geduldig."
+      },
+      {
+        name: "Draußen, ruhige Umgebung",
+        description: "Wirf ein Leckerli auf den Boden. Dein Hund frisst es – und schaut dann zu dir hoch. Genau diesen Moment markieren und belohnen. Dieses Muster (fressen → orientieren) wirkt beruhigend und lässt den Hund \"runterfahren\"."
+      },
+      {
+        name: "Mit Auslöser in großer Distanz",
+        description: "Gleiches Spiel wie in Stufe 2, aber nun ist ein Auslöser (Hund, Mensch, Fahrrad) in weiter Ferne sichtbar. Distanz so wählen, dass dein Hund ihn wahrnimmt, aber noch keine Reaktion zeigt. Über viele Einheiten hinweg die Distanz langsam und behutsam verringern."
+      }
     ]
   },
+
+  // ─── Rückruf ────────────────────────────────────────────────────────────────
   {
-    id: "bechersuche",
-    name: "Bechersuche",
-    category: "Suchspiele",
-    icon: "🥤",
+    id: "rueckruf-komm",
+    name: `Rückruf „Komm!"`,
+    category: "Rückruf",
+    icon: "📣",
     stages: [
-      { name: "Aufbau", description: "Stelle einen Becher auf den Boden und lege ein Leckerli darunter. Zeige deinem Hund, wo es ist, und lasse ihn es nehmen." },
-      { name: "Stufe 1", description: "Nutze zwei Becher. Lege das Leckerli unter einen der Becher, während dein Hund zuschaut. Frage: 'Such!'." },
-      { name: "Stufe 2", description: "Nutze drei Becher und mische sie langsam durch. Dein Hund soll den richtigen Becher durch Riechen finden." },
-      { name: "Meister", description: "Nutze vier bis fünf Becher, mische sie schnell und mehrfach. Dein Hund soll zuverlässig den richtigen Becher anzeigen." }
+      {
+        name: "Konditionierung (zu Hause)",
+        description: "Wenn dein Hund direkt vor dir steht, sage das Rückrufsignal (z. B. \"Komm!\") und füttere ihn sofort – ohne dass er sich bewegen muss. So wird das Wort rein positiv aufgeladen, bevor es mit Bewegung verknüpft wird."
+      },
+      {
+        name: "Fluchtreflex nutzen",
+        description: "Lass deinen Hund ein Stück vorlaufen. Dreh dich plötzlich um und lauf in die andere Richtung, während du das Signal rufst. Lauf weiter, bis dein Hund bei dir ist – dann sofort mit Leckerli oder Spiel belohnen. Dein Weglaufen macht den Rückruf aufregend."
+      },
+      {
+        name: "Teamübung mit Helfer",
+        description: "Eine zweite Person hält deinen Hund fest. Du entfernst dich einige Meter, rufst das Signal – und läufst rückwärts weg, wenn der Hund auf dich zukommt. Das steigert die Motivation des Hundes enorm und belohnt schnelles Kommen."
+      },
+      {
+        name: "Mit leichter Ablenkung",
+        description: "Erst wenn die vorherigen Stufen zu 90 % funktionieren, trainierst du in Umgebungen mit leichten Reizen (ruhige Straße, Park zu einer stillen Zeit). Wichtig: Den Rückruf niemals für etwas Unangenehmes benutzen – sonst verliert er seinen Wert."
+      }
     ]
   },
+
+  // ─── Impulskontrolle ────────────────────────────────────────────────────────
   {
-    id: "verstecken",
-    name: "Verstecken",
-    category: "Suchspiele",
-    icon: "🙈",
-    stages: [
-      { name: "Aufbau", description: "Verstecke dich hinter einem Baum oder einer Ecke, während jemand den Hund festhält. Rufe ihn dann zu dir und belohne ihn freudig." },
-      { name: "Stufe 1", description: "Verstecke dich in einem anderen Raum oder weiter entfernt im Garten. Warte schweigend, bis dein Hund dich findet." },
-      { name: "Meister", description: "Verstecke dich an einem schwierigen Ort (z.B. im Schrank, hinter Büschen). Dein Hund soll dich zuverlässig aufspüren – nur durch Nase und Gehör." }
-    ]
-  },
-  {
-    id: "apportieren",
-    name: "Apportieren",
-    category: "Suchspiele",
-    icon: "🎾",
-    stages: [
-      { name: "Aufbau", description: "Halte einen Ball oder ein Spielzeug vor den Hund, er soll danach schnappen. Belohne jedes Interesse am Gegenstand." },
-      { name: "Stufe 1", description: "Wirf den Gegenstand kurz (1–2 Meter). Dein Hund soll ihn holen und zu dir zurückbringen. Belohne die Rückkehr." },
-      { name: "Stufe 2", description: "Wirf weiter (5–10 Meter). Dein Hund soll den Gegenstand suchen und sauber ins Hand-Targeting abgeben." },
-      { name: "Meister", description: "Wirf den Gegenstand ins hohe Gras oder in Büsche. Dein Hund soll ihn durch Suchen finden und zuverlässig zurückbringen." }
-    ]
-  },
-  {
-    id: "warten",
-    name: "Warten",
-    category: "Impulskontrolle",
-    icon: "⏳",
-    stages: [
-      { name: "Aufbau", description: "Zeige deinem Hund ein Leckerli in der geschlossenen Faust. Warte, bis er aufhört zu drängen, dann öffne die Hand und belohne." },
-      { name: "Stufe 1", description: "Lege das Leckerli auf den Boden und bedecke es mit der Hand. Dein Hund wartet, bis du das Signal 'Nimm!' gibst." },
-      { name: "Stufe 2", description: "Lege das Leckerli offen auf den Boden. Dein Hund wartet 3 Sekunden ohne Signal, bevor er es nehmen darf." },
-      { name: "Stufe 3", description: "Lege das Leckerli vor deinen Hund und gehe einen Schritt zurück. Er soll warten, bis du 'Nimm!' sagst – auch bei Ablenkung." },
-      { name: "Meister", description: "Lege das Leckerli auf die Pfote oder Nase des Hundes. Er soll ruhig warten, bis du das Signal gibst, dann darf er es nehmen." }
-    ]
-  },
-  {
-    id: "leckerli-liegenlassen",
-    name: "Leckerli liegenlassen",
-    category: "Impulskontrolle",
-    icon: "🍖",
-    stages: [
-      { name: "Aufbau", description: "Halte ein Leckerli in der geschlossenen Faust. Dein Hund soll aufhören zu stupsen oder lecken. Öffne die Hand erst, wenn er sich abwendet." },
-      { name: "Stufe 1", description: "Lege ein Leckerli auf den Boden und stelle deinen Fuß darüber. Wenn dein Hund aufgibt und sich abwendet, belohne ihn mit einem anderen Leckerli." },
-      { name: "Stufe 2", description: "Lege das Leckerli offen auf den Boden ohne Fuß. Sage 'Lass es!' – dein Hund soll es liegen lassen, bis du 'Nimm!' sagst." },
-      { name: "Meister", description: "Wirf das Leckerli in die Nähe des Hundes. Er soll ohne Befehl die Impulskontrolle zeigen und warten, bis er das Freigabesignal bekommt." }
-    ]
-  },
-  {
-    id: "tuerschwelle",
-    name: "Türschwelle",
+    id: "tuerkontrolle",
+    name: "Türkontrolle",
     category: "Impulskontrolle",
     icon: "🚪",
     stages: [
-      { name: "Aufbau", description: "Öffne die Tür einen Spalt weit. Dein Hund soll warten und nicht stürmen. Schließe die Tür wieder, wenn er versucht durchzugehen." },
-      { name: "Stufe 1", description: "Öffne die Tür vollständig. Dein Hund wartet hinter der Schwelle bis du 'Okay!' oder 'Los!' sagst. Übe täglich an Haus- und Gartentüren." },
-      { name: "Meister", description: "Dein Hund wartet an jeder Tür automatisch, ohne Kommando. Er geht erst durch, wenn er explizit freigegeben wird – auch bei Ablenkung oder Aufregung." }
+      {
+        name: "Aufbau",
+        description: "Greife den Türgriff. Springt oder drängelt dein Hund → Hand sofort weg, dreh dich weg und ignoriere ihn kurz. Kein Kommentar nötig – dein Körper spricht."
+      },
+      {
+        name: "Durchführung",
+        description: "Die Tür öffnet sich nur, wenn alle vier Pfoten auf dem Boden sind und dein Hund ruhig ist. Sobald er wieder drängelt, Tür sofort schließen. Geduld zahlt sich aus!"
+      },
+      {
+        name: "Steigerung",
+        description: "Tür erst einen Spalt öffnen – bei Aufregung sofort wieder schließen. Dann immer weiter öffnen, bis dein Hund ruhig wartet, bis du explizit mit \"Okay!\" freigibst."
+      }
     ]
   },
   {
-    id: "sitz",
-    name: "Sitz",
-    category: "Kommando",
-    icon: "🐕",
+    id: "warten-futternapf",
+    name: "Warten vor dem Futternapf",
+    category: "Impulskontrolle",
+    icon: "🍽️",
     stages: [
-      { name: "Aufbau", description: "Führe ein Leckerli von der Hundenase über den Kopf nach hinten. Das Hinterteil senkt sich automatisch – belohne sofort." },
-      { name: "Stufe 1", description: "Füge das Wort 'Sitz' hinzu, kurz bevor du die Handbewegung machst. Belohne jedes korrekte Sitzen." },
-      { name: "Stufe 2", description: "Reduziere die Handbewegung. Dein Hund soll auf das Wort 'Sitz' alleine reagieren, ohne Geste." },
-      { name: "Meister", description: "Dein Hund sitzt auf Kommando in verschiedenen Umgebungen und bei Ablenkungen – auch auf Distanz von 3 Metern." }
+      {
+        name: "Aufbau",
+        description: "Halte den Napf in deinen Händen und nähere ihn deinem Hund an. Sobald er zuschnappen will, Napf sofort wegnehmen. Warte, bis er sich beruhigt, dann wieder annähern."
+      },
+      {
+        name: "Durchführung",
+        description: "Sage \"Warte\" und halte den gefüllten Napf hin. Erst bei ruhigem, abgewartetem Verhalten kommt das Freigabekommando \"Okay!\". Dein Hund lernt: Geduld öffnet die Futterquelle."
+      },
+      {
+        name: "Steigerung",
+        description: "Stelle den Napf auf den Boden. Dein Hund wartet ohne Berühren – und du verlängerst die Wartezeit von Einheit zu Einheit. Freigabe immer mit \"Okay!\", damit das Signal klar bleibt."
+      }
     ]
   },
   {
-    id: "platz",
-    name: "Platz",
-    category: "Kommando",
-    icon: "🛋️",
+    id: "klingel-training",
+    name: "Klingel-Training",
+    category: "Impulskontrolle",
+    icon: "🔔",
     stages: [
-      { name: "Aufbau", description: "Aus dem Sitz: Führe das Leckerli gerade nach unten zwischen die Vorderpfoten. Der Hund soll sich ablegen. Belohne sofort." },
-      { name: "Stufe 1", description: "Füge das Wort 'Platz' hinzu. Übe den Übergang von Sitz zu Platz mehrfach täglich." },
-      { name: "Stufe 2", description: "Dein Hund legt sich direkt aus dem Stand auf 'Platz' hin, ohne zuerst zu sitzen." },
-      { name: "Meister", description: "Dein Hund geht auf 'Platz' auch bei Ablenkungen und auf Distanz. Er bleibt liegen, bis er freigegeben wird." }
+      {
+        name: "Aufbau",
+        description: "Verabrede dich mit einem Helfer per Nachricht: Er klingelt auf dein Zeichen. Schick deinen Hund kurz vor dem Klingeln zu seinem Platz – so lernt er, das Klingeln mit \"Platz\" zu verknüpfen."
+      },
+      {
+        name: "Durchführung",
+        description: "Es klingelt – dein Hund sitzt ruhig auf seinem Platz. Belohne sofort das ruhige Verhalten mit Leckerli. Erst wenn er wirklich ruhig ist, gehst du zur Tür."
+      },
+      {
+        name: "Steigerung",
+        description: "Dein Hund wartet auf dem Platz, ohne zu bellen – auch wenn du die Tür öffnest und die fremde Person eintritt. Das Freigabekommando erlaubt ihm erst dann, zur Tür zu gehen."
+      }
     ]
   },
   {
-    id: "bleib",
-    name: "Bleib",
-    category: "Kommando",
+    id: "hand-leckerli-spiel",
+    name: "Hand-Leckerli-Spiel",
+    category: "Impulskontrolle",
     icon: "✋",
     stages: [
-      { name: "Aufbau", description: "Sage 'Bleib' und mache einen halben Schritt zurück. Kehre sofort zurück und belohne den Hund, bevor er aufsteht." },
-      { name: "Stufe 1", description: "Erhöhe die Distanz auf 2 Schritte. Dein Hund bleibt sitzen, bis du zurückkommst und 'Okay!' sagst." },
-      { name: "Stufe 2", description: "Gehe 5 Meter weg. Dein Hund bleibt in der Position. Variiere: Sitz, Platz, Steh." },
-      { name: "Stufe 3", description: "Erhöhe die Distanz auf 10 Meter. Gehe außer Sichtweite für 5 Sekunden. Dein Hund bleibt auf seinem Platz." },
-      { name: "Meister", description: "Dein Hund bleibt 2 Minuten lang ohne Sichtkontakt auf Kommando. Ablenkungen wie vorbeilaufende Menschen stören ihn nicht." }
+      {
+        name: "Aufbau",
+        description: "Lege ein Leckerli auf deine flach nach oben gehaltene Handinnenfläche. Führe die Hand langsam zur Schnauze deines Hundes. Er soll warten, bis du mit \"Okay!\" freigibst – nicht schnappen."
+      },
+      {
+        name: "Steigerung",
+        description: "Lege das Leckerli auf dem Boden ab und stelle deinen Finger daneben. Dein Hund hält Blickkontakt mit dir und wartet das Freigabesignal ab, bevor er es nehmen darf."
+      }
     ]
   },
+
+  // ─── Entspannung & Stressabbau ──────────────────────────────────────────────
   {
-    id: "hier",
-    name: "Hier",
-    category: "Kommando",
-    icon: "📣",
+    id: "platz-bleib",
+    name: "Platz & Bleib",
+    category: "Entspannung",
+    icon: "🧘",
     stages: [
-      { name: "Aufbau", description: "Rufe 'Hier!' und laufe ein Stück weg – dein Hund soll dir folgen. Belohne überschwänglich, wenn er ankommt." },
-      { name: "Stufe 1", description: "Rufe 'Hier!' aus 5 Metern. Dein Hund kommt direkt zu dir und setzt sich vor dir. Belohne mit Leckerli und Streicheln." },
-      { name: "Stufe 2", description: "Übe 'Hier!' mit leichter Ablenkung (andere Person, Spielzeug in der Nähe). Dein Hund kommt trotzdem." },
-      { name: "Meister", description: "Dein Hund kommt auf 'Hier!' zuverlässig aus jeder Situation – auch mitten im Spiel mit anderen Hunden." }
+      {
+        name: "Stufe 1",
+        description: "Bring deinen Hund ins Platz und belohne ihn sofort. Noch kein Warten nötig – das Ablegen selbst wird großzügig belohnt."
+      },
+      {
+        name: "Stufe 2",
+        description: "Dein Hund liegt – du machst einen Schritt zur Seite, dann zurück → belohnen. Steigere Distanz und Ablenkungen (dich umdrehen, springen, Ball fallen lassen) ganz langsam."
+      },
+      {
+        name: "Stufe 3",
+        description: "Dein Hund liegt auf seinem Platz, während draußen Geräusche oder Bewegungen passieren (Straßenlärm, vorbeigehende Menschen). Er bleibt entspannt liegen, bis du ihn freigibst."
+      }
     ]
   },
   {
-    id: "dreh-dich",
-    name: "Dreh dich",
-    category: "Tricks",
-    icon: "🌀",
+    id: "schnueffelteppich",
+    name: "Schnüffelteppich / Suchspiel",
+    category: "Entspannung",
+    icon: "🐽",
     stages: [
-      { name: "Aufbau", description: "Führe ein Leckerli kreisförmig um deinen Hund herum (im Uhrzeigersinn). Er dreht sich, um das Leckerli zu verfolgen. Belohne nach einer halben Drehung." },
-      { name: "Stufe 1", description: "Führe eine vollständige Drehung mit dem Leckerli als Lure durch. Füge das Wort 'Dreh!' hinzu." },
-      { name: "Stufe 2", description: "Reduziere den Lure auf eine kleine Handbewegung im Kreis. Dein Hund dreht sich auf das Zeichen." },
-      { name: "Meister", description: "Dein Hund dreht sich auf Kommando 'Dreh!' in beide Richtungen (links und rechts), auf kleiner Handbewegung oder reines Wort." }
+      {
+        name: "Aufbau",
+        description: "Verstecke Trockenfutter oder Leckerlis im Gras, zwischen Zeitungsknäueln in einer Schachtel oder unter einer zusammengefalteten Decke. Kein teures Equipment nötig!"
+      },
+      {
+        name: "Durchführung",
+        description: "Gib das Suchsignal (\"Such!\") und lass deinen Hund selbstständig suchen. Schnüffeln aktiviert das parasympathische Nervensystem – dein Hund entspannt sich dabei aktiv."
+      },
+      {
+        name: "Steigerung",
+        description: "Mache die Verstecke schwieriger (tiefer, weiter versteckt) und beziehe mehrere Räume oder größere Außenbereiche ein. Je mehr Nase, desto mehr Entspannung."
+      }
     ]
   },
+
+  // ─── Gymtricks & Körperwahrnehmung ──────────────────────────────────────────
   {
-    id: "high-five",
-    name: "High Five",
-    category: "Tricks",
-    icon: "🖐️",
-    stages: [
-      { name: "Aufbau", description: "Halte ein Leckerli in der geschlossenen Faust auf Pfotenhöhe. Wenn dein Hund die Faust berührt, öffne sie und belohne. Forme die Geste zur offenen Hand." },
-      { name: "Stufe 1", description: "Halte die offene Hand auf Pfotenhöhe. Sage 'High Five!' – dein Hund soll die Pfote auf deine Hand legen. Belohne mit der anderen Hand." },
-      { name: "Meister", description: "Dein Hund gibt auf 'High Five!' zuverlässig die Pfote, auch in verschiedenen Positionen und bei Ablenkung. Versuche es auch auf Distanz mit Zeigegeste." }
-    ]
-  },
-  {
-    id: "roll-over",
-    name: "Roll over",
-    category: "Tricks",
-    icon: "🔄",
-    stages: [
-      { name: "Aufbau", description: "Aus dem Platz: Führe das Leckerli von der Nase zur Schulter des Hundes. Er soll sich auf die Seite legen. Belohne diese Seitenlage." },
-      { name: "Stufe 1", description: "Führe das Leckerli weiter über den Rücken, sodass sich dein Hund vollständig auf den Rücken dreht. Belohne jeden Fortschritt." },
-      { name: "Stufe 2", description: "Führe die vollständige Rolle durch (360 Grad). Füge das Wort 'Roll!' oder 'Roll over!' hinzu." },
-      { name: "Meister", description: "Dein Hund rollt sich auf ein einzelnes Handzeichen oder Wort komplett um. Übe auch ohne Leckerli-Lure." }
-    ]
-  },
-  {
-    id: "balance",
-    name: "Balance",
-    category: "Körper",
-    icon: "⚖️",
-    stages: [
-      { name: "Aufbau", description: "Lege ein flaches, wackeliges Brett oder Kissen auf den Boden. Locke deinen Hund mit Leckerlis drauf. Er soll alle vier Pfoten darauf stellen." },
-      { name: "Stufe 1", description: "Dein Hund steht ruhig auf dem Balancebrett für 5 Sekunden. Belohne das ruhige Stehen ohne Abstützen." },
-      { name: "Stufe 2", description: "Nutze ein stärker wackelndes Untergrund (Luftkissen, Balancescheibe). Dein Hund soll 10 Sekunden stabil stehen." },
-      { name: "Meister", description: "Dein Hund balanciert auf einer instabilen Fläche und kann dabei einfache Kommandos ausführen (z.B. Pfote heben, Kopf drehen)." }
-    ]
-  },
-  {
-    id: "rueckwaerts",
-    name: "Rückwärts",
-    category: "Körper",
-    icon: "↩️",
-    stages: [
-      { name: "Aufbau", description: "Gehe auf deinen Hund zu, sodass er instinktiv zurückweicht. Belohne jeden Rückwärtsschritt sofort." },
-      { name: "Stufe 1", description: "Füge das Wort 'Zurück!' oder 'Rückwärts!' hinzu. Dein Hund soll 3 Schritte rückwärts gehen." },
-      { name: "Stufe 2", description: "Dein Hund geht 5–6 Schritte rückwärts auf Kommando, ohne dass du dich vorwärts bewegst. Nur Handzeichen oder Wort." },
-      { name: "Meister", description: "Dein Hund läuft auf Kommando gerade rückwärts über eine längere Strecke (3–5 Meter), ohne die Richtung zu verlieren." }
-    ]
-  },
-  {
-    id: "erhoehungen",
-    name: "Erhöhungen",
-    category: "Körper",
+    id: "vorderpfoten-auf-gegenstand",
+    name: "Vorderpfoten auf Gegenstand",
+    category: "Gymtricks",
     icon: "🪨",
     stages: [
-      { name: "Aufbau", description: "Lege einen flachen Stein, eine Holzscheibe oder einen niedrigen Tritt auf den Boden. Locke deinen Hund, alle vier Pfoten draufzustellen." },
-      { name: "Stufe 1", description: "Nutze eine höhere Erhöhung (10–20 cm). Dein Hund soll sicher hinauf- und hinunterklettern. Übe auch Sitz und Platz auf der Erhöhung." },
-      { name: "Meister", description: "Dein Hund sucht selbstständig Erhöhungen und stellt sich darauf. Er zeigt sicheres Körperbewusstsein auf verschiedenen Untergründen und Höhen." }
+      {
+        name: "Aufbau",
+        description: "Lege ein Buch, eine Stufe oder einen stabilen Stein auf den Boden. Zeige mit der Hand darauf und lege ein Leckerli oben drauf, damit dein Hund beide Vorderpfoten draufsetzt."
+      },
+      {
+        name: "Durchführung",
+        description: "Dein Hund setzt beide Vorderpfoten auf die Erhöhung und hält die Position für einige Sekunden. Belohne das ruhige Halten – nicht das Aufspringen."
+      },
+      {
+        name: "Steigerung (Pivot)",
+        description: "Vorderpfoten bleiben auf dem Gegenstand – du bewegst dich seitlich um den Hund herum. Er dreht sich mit seinen Hinterbeinen mit, die Vorderpfoten bleiben fest. Das ist der sogenannte Pivot."
+      }
+    ]
+  },
+  {
+    id: "rueckwaertsgehen",
+    name: "Rückwärtsgehen",
+    category: "Gymtricks",
+    icon: "↩️",
+    stages: [
+      {
+        name: "Aufbau",
+        description: "Gehe langsam auf deinen Hund zu, sodass er instinktiv rückwärts ausweicht. Markiere und belohne jeden einzelnen Rückwärtsschritt sofort."
+      },
+      {
+        name: "Durchführung",
+        description: "Führe das Signal \"Zurück\" ein. Dein Hund soll auf dein Wort oder eine dezente Handgeste hin rückwärtsgehen – ohne dass du dich vorwärts bewegst."
+      },
+      {
+        name: "Steigerung",
+        description: "Dein Hund geht gerade rückwärts und hält dabei die Linie. Baue Hindernisse ein (zwei Bücher als Gasse), um das geradlinige Rückwärtsgehen zu üben."
+      }
+    ]
+  },
+  {
+    id: "slalom-beine",
+    name: "Slalom zwischen den Beinen",
+    category: "Gymtricks",
+    icon: "🦵",
+    stages: [
+      {
+        name: "Aufbau",
+        description: "Spreize deine Beine leicht. Führe deinen Hund mit einem Leckerli durch deine Beine hindurch – einmal von links nach rechts, dann zurück."
+      },
+      {
+        name: "Durchführung",
+        description: "Dein Hund läuft beim Gehen im Slalom zwischen deinen Beinen durch – bei jedem Schritt wechselt er die Seite. Belohne das flüssige Mitlaufen."
+      },
+      {
+        name: "Steigerung",
+        description: "Erhöhe das Tempo und führe ein Signal ein (z. B. \"Slalom!\"). Dein Hund folgt dir sicher und zügig durch deine Beine, ohne zu zögern."
+      }
+    ]
+  },
+  {
+    id: "stuhlschieben",
+    name: "Stuhlschieben",
+    category: "Gymtricks",
+    icon: "🪑",
+    stages: [
+      {
+        name: "Aufbau",
+        description: "Dein Hund legt beide Vorderpfoten auf einen Stuhl. Du schiebst den Stuhl langsam vorwärts – dein Hund lernt, seine Hinterbeine aktiv und bewusst nachzusetzen."
+      },
+      {
+        name: "Durchführung",
+        description: "Dein Hund trägt sein Gewicht auf dem Stuhl und läuft mit den Hinterbeinen nach, während du ihn langsam weiter schiebst. Achte auf eine aufrechte, entspannte Körperhaltung."
+      },
+      {
+        name: "Meister",
+        description: "Dein Hund schiebt den Stuhl selbst mit seinen Hinterbeinen vorwärts, ohne dass du ihn schiebst. Die Hinterbeine arbeiten koordiniert und kraftvoll."
+      }
+    ]
+  },
+  {
+    id: "vier-pfoten-vier-steine",
+    name: "Vier Pfoten auf vier Ziegelsteine",
+    category: "Gymtricks",
+    icon: "🧱",
+    stages: [
+      {
+        name: "Aufbau",
+        description: "Lege vier stabile Gegenstände (z. B. dicke Bücher, Backsteine) in einem Quadrat auf den Boden. Führe deinen Hund Pfote für Pfote darauf – belohne jede einzelne Pfote, die einen Stein berührt."
+      },
+      {
+        name: "Durchführung",
+        description: "Alle vier Pfoten stehen je auf einem Gegenstand. Dein Hund hält die Position ruhig. Diese Übung fördert Körperbewusstsein und Koordination."
+      },
+      {
+        name: "Steigerung",
+        description: "Position 30 Sekunden und länger halten. Anschließend einzelne Pfoten nacheinander \"abheben\" lassen – dein Hund lernt, jeden Körperteil bewusst zu kontrollieren."
+      }
+    ]
+  },
+
+  // ─── Leinenführigkeit & Alltagstraining ─────────────────────────────────────
+  {
+    id: "richtungswechsel",
+    name: "Richtungswechsel & Stopps",
+    category: "Leinenführigkeit",
+    icon: "🔀",
+    stages: [
+      {
+        name: "Aufbau",
+        description: "Sobald die Leine spannt – kein Kommentar, einfach in die andere Richtung drehen. Dein Hund lernt: lockere Leine = wir gehen weiter, gespannte Leine = Richtung ändert sich."
+      },
+      {
+        name: "Durchführung",
+        description: "Spontaner Stopp, wenn dein Hund vorprescht. Du gehst erst wieder weiter, wenn die Leine locker ist. Warte geduldig – dein Hund wird das Muster erkennen."
+      },
+      {
+        name: "Steigerung",
+        description: "Baue Tempowechsel ein: langsam schlendern → zügig gehen → abrupter Stopp. Belohne jeden Blickkontakt, den dein Hund von sich aus macht."
+      }
+    ]
+  },
+  {
+    id: "curving",
+    name: "Curving – Bogen laufen",
+    category: "Leinenführigkeit",
+    icon: "🌀",
+    stages: [
+      {
+        name: "Aufbau",
+        description: "Beim Annähern an einen Auslöser nicht gerade auf ihn zugehen, sondern einen weiten Bogen drum herum laufen. Das signalisiert dem Hund: \"Kein Konflikt, wir weichen aus.\""
+      },
+      {
+        name: "Durchführung",
+        description: "Dein Hund läuft ruhig im Bogen am Auslöser vorbei. Belohne jede entspannte Reaktion – Schnüffeln am Boden, lockere Körperhaltung, Blickkontakt zu dir."
+      },
+      {
+        name: "Steigerung",
+        description: "Mache den Bogen enger, je entspannter dein Hund auf den Auslöser reagiert. Gehe immer nur so nah, dass er noch ruhig bleiben kann – lieber einen Schritt zurück als einen zu viel."
+      }
     ]
   }
 ]
