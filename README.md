@@ -1,73 +1,43 @@
-# React + TypeScript + Vite
+# 🐾 SpinTrain
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+**SpinTrain** is a dog training companion app that makes training sessions fun and varied. It uses a slot-machine-style spinning reel to randomly select a training exercise for you and your dog, helping you keep sessions fresh and engaging.
 
-Currently, two official plugins are available:
+## 🎯 Purpose
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Deciding what to train can be just as hard as the training itself. SpinTrain removes the guesswork by randomly picking an exercise from your chosen category. It also tracks your progress through each exercise's training stages, so you always know where you left off.
 
-## React Compiler
+## ✨ Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **Random exercise picker** – Spin the reel to get a surprise training task
+- **Category filter** – Choose from Suchspiele, Impulskontrolle, Kommando, Tricks, Körper, or train across all categories
+- **Stage-based progress tracking** – Each exercise has multiple difficulty stages; your progress is saved locally in your browser
+- **Dark / Light mode** – Switch themes to suit your preference
+- **Works offline** – Progress is stored in localStorage, no account needed
 
-## Expanding the ESLint configuration
+## 🌐 Live App
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+Try SpinTrain directly in your browser:
+👉 **[https://tallerlei.github.io/SpinTrain/](https://tallerlei.github.io/SpinTrain/)**
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## 🛠️ Tech Stack
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+- [React](https://react.dev/) + [TypeScript](https://www.typescriptlang.org/)
+- [Vite](https://vite.dev/) for development and bundling
+- Deployed via [GitHub Pages](https://pages.github.com/)
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## 🚀 Development
+
+```bash
+# Install dependencies
+npm install
+
+# Start the dev server
+npm run dev
+
+# Build for production
+npm run build
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## 📂 Repository
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+[https://github.com/Tallerlei/SpinTrain](https://github.com/Tallerlei/SpinTrain)
