@@ -137,6 +137,90 @@ export const exercises: Exercise[] = [
       }
     ]
   },
+  {
+    id: "faustübung",
+    name: "Faustübung",
+    category: "Impulskontrolle",
+    icon: "✊",
+    stages: [
+      {
+        name: "Aufbau",
+        description: "Hund ins Sitz schicken. Einen Keks auf die Handfläche legen, kurz zeigen, dann die Hand zur Faust schließen."
+      },
+      {
+        name: "Durchführung",
+        description: `Der Hund versucht, an den Keks zu kommen – die Faust bleibt geschlossen, solange er zu fordernd ist. Erst wenn er sich bewusst zurücknimmt (Kopf abwenden, Abstand halten, ruhiger werden) → Faust öffnen → Freigabe mit „Nimm".`
+      },
+      {
+        name: "Worauf achten",
+        description: "Der Hund soll sich aktiv zurücknehmen, nicht zufällig ablenken. Bei zu viel Drängen: Hund sanft am Brustkorb nach hinten führen."
+      },
+      {
+        name: "Steigerung",
+        description: "Übung erst zuhause festigen, dann draußen auf dem Spaziergang einbauen. Fortgeschritten: Hund erhält den Keks erst, wenn er sich zurückgenommen und Blickkontakt hergestellt hat."
+      }
+    ]
+  },
+  {
+    id: "pendelübung",
+    name: "Pendelübung",
+    category: "Impulskontrolle",
+    icon: "🫳",
+    stages: [
+      {
+        name: "Aufbau",
+        description: "Hund ins Sitz schicken. Einen Keks im Pinzettengriff (Daumen + Zeigefinger) halten und zeigen."
+      },
+      {
+        name: "Durchführung",
+        description: "Den Keks in einer langsamen Pendelbewegung zur Schnauze führen. Kommt die Schnauze entgegen → Hand gleichmäßig zurückpendeln. Wiederholen, bis der Hund eines dieser Signale zeigt: Schnauze kommt nicht entgegen, Blick wird abgewendet oder Kopf wird zurückgenommen."
+      },
+      {
+        name: "Freigabe & Worauf achten",
+        description: `Sobald der Hund sich bewusst zurücknimmt → Keks mit „Nimm" anbieten. Ruhig und gleichmäßig bleiben – die Übung lebt von Wiederholung. Individualdistanz halten, nicht bedrängen lassen.`
+      }
+    ]
+  },
+  {
+    id: "keks-rollt-weg",
+    name: "Keks rollt weg",
+    category: "Impulskontrolle",
+    icon: "🍪",
+    stages: [
+      {
+        name: "Aufbau & Durchführung",
+        description: "Hund ins Sitz oder Platz schicken. Sobald er dich anschaut → ersten Keks vom Hund weg werfen. Mit dem Abbruchsignal verhindern, dass er hinterherläuft. Warten, bis der Hund wieder Kontakt aufnimmt → nächsten Keks werfen. Insgesamt 3–5 Kekse so verteilen. Freigabe: Hund darf die Kekse dann einzeln einsammeln."
+      },
+      {
+        name: "Vereinfachte Variante",
+        description: "Mit nur 2 Keksen in großem Abstand starten. Leine zur Sicherheit anlassen. Gemeinsam zum Keks gehen – will er ohne Freigabe schnappen → Abbruchsignal + Fuß auf den Keks stellen. Erst nach Blickkontakt kommt die Freigabe."
+      },
+      {
+        name: "Steigerung",
+        description: "Abstand zwischen den Keksen schrittweise verkürzen, Übung an verschiedenen Orten und Zeiten üben."
+      }
+    ]
+  },
+  {
+    id: "keks-rollt-an",
+    name: "Keks rollt an",
+    category: "Impulskontrolle",
+    icon: "🎯",
+    stages: [
+      {
+        name: "Aufbau & Durchführung",
+        description: "Hund ins Sitz oder Platz schicken (verbal oder körpersprachlich). Sobald er dich anschaut → Keks in Richtung des Hundes werfen. Abbruchsignal einsetzen, wenn der Hund vorschnellen will. Warten bis er wieder Kontakt aufnimmt → nächsten Keks werfen. Nach 3–5 Keksen: Hund zu dir rufen – er muss dabei an den Keksen vorbeigehen. Erst danach darf er sie aufsammeln."
+      },
+      {
+        name: "Vereinfachte Variante",
+        description: "Mit 2 Keksen starten. Fuß auf den Keks bei unerlaubtem Greifen. Erst nach Blickkontakt kommt die Freigabe."
+      },
+      {
+        name: "Steigerung",
+        description: "Abstand zwischen den Keksen verkürzen, Anzahl der Kekse erhöhen, Übung an wechselnden Orten festigen."
+      }
+    ]
+  },
 
   // ─── Entspannung & Stressabbau ──────────────────────────────────────────────
   {
