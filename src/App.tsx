@@ -136,6 +136,16 @@ export default function App() {
     }
   }, [selectedExercise, progress])
 
+  const decreaseStage = useCallback(() => {
+    if (!selectedExercise) return
+    const current = progress[selectedExercise.id] ?? 0
+    if (current > 0) {
+      const newProgress = { ...progress, [selectedExercise.id]: current - 1 }
+      setProgress(newProgress)
+      saveProgress(newProgress)
+    }
+  }, [selectedExercise, progress])
+
   const filteredExercises = getFilteredExercises()
   const remainingInPool = filteredExercises.filter(e => !usedExerciseIds.includes(e.id)).length
 
@@ -216,6 +226,11 @@ export default function App() {
             </div>
 
             <div className="action-buttons">
+              {currentStageIndex > 0 && (
+                <button className="decrease-stage-btn" onClick={decreaseStage}>
+                  ⬅️ Stufe zurückgehen
+                </button>
+              )}
               {!isLastStage && (
                 <button className="complete-btn" onClick={advanceStage}>
                   ✅ Stufe abgeschlossen

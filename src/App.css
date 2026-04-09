@@ -657,6 +657,25 @@ body {
   box-shadow: 0 4px 14px var(--primary-glow);
 }
 
+.decrease-stage-btn {
+  width: 100%;
+  padding: 14px 20px;
+  border-radius: 14px;
+  border: 2px solid var(--text-muted);
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.decrease-stage-btn:hover {
+  border-color: var(--text);
+  color: var(--text);
+  transform: translateY(-2px);
+}
+
 .mastered-badge {
   width: 100%;
   padding: 14px 20px;

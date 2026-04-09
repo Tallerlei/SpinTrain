@@ -96,7 +96,7 @@ Sie wird automatisch mit gepflegt, wenn sich Änderungen an den Übungen ergeben
 
 ### ✊ Faustübung
 
-**ID:** `faustübung`
+**ID:** `faustuebung`
 
 | Stufe | Name | Beschreibung |
 |-------|------|--------------|
@@ -109,7 +109,7 @@ Sie wird automatisch mit gepflegt, wenn sich Änderungen an den Übungen ergeben
 
 ### 🫳 Pendelübung
 
-**ID:** `pendelübung`
+**ID:** `pendeluebung`
 
 | Stufe | Name | Beschreibung |
 |-------|------|--------------|
@@ -151,9 +151,9 @@ Sie wird automatisch mit gepflegt, wenn sich Änderungen an den Übungen ergeben
 
 | Stufe | Name | Beschreibung |
 |-------|------|--------------|
-| 1 | Stufe 1 | Bring deinen Hund ins Platz und belohne ihn sofort. Noch kein Warten nötig – das Ablegen selbst wird großzügig belohnt. |
-| 2 | Stufe 2 | Dein Hund liegt – du machst einen Schritt zur Seite, dann zurück → belohnen. Steigere Distanz und Ablenkungen (dich umdrehen, springen, Ball fallen lassen) ganz langsam. |
-| 3 | Stufe 3 | Dein Hund liegt auf seinem Platz, während draußen Geräusche oder Bewegungen passieren (Straßenlärm, vorbeigehende Menschen). Er bleibt entspannt liegen, bis du ihn freigibst. |
+| 1 | Aufbau | Bring deinen Hund ins Platz und belohne ihn sofort. Noch kein Warten nötig – das Ablegen selbst wird großzügig belohnt. |
+| 2 | Distanz & Ablenkung | Dein Hund liegt – du machst einen Schritt zur Seite, dann zurück → belohnen. Steigere Distanz und Ablenkungen (dich umdrehen, springen, Ball fallen lassen) ganz langsam. |
+| 3 | Steigerung | Dein Hund liegt auf seinem Platz, während draußen Geräusche oder Bewegungen passieren (Straßenlärm, vorbeigehende Menschen). Er bleibt entspannt liegen, bis du ihn freigibst. |
 
 ---
 
