@@ -138,7 +138,7 @@ export const exercises: Exercise[] = [
     ]
   },
   {
-    id: "faustübung",
+    id: "faustuebung",
     name: "Faustübung",
     category: "Impulskontrolle",
     icon: "✊",
@@ -162,7 +162,7 @@ export const exercises: Exercise[] = [
     ]
   },
   {
-    id: "pendelübung",
+    id: "pendeluebung",
     name: "Pendelübung",
     category: "Impulskontrolle",
     icon: "🫳",
@@ -230,15 +230,15 @@ export const exercises: Exercise[] = [
     icon: "🧘",
     stages: [
       {
-        name: "Stufe 1",
+        name: "Aufbau",
         description: "Bring deinen Hund ins Platz und belohne ihn sofort. Noch kein Warten nötig – das Ablegen selbst wird großzügig belohnt."
       },
       {
-        name: "Stufe 2",
+        name: "Distanz & Ablenkung",
         description: "Dein Hund liegt – du machst einen Schritt zur Seite, dann zurück → belohnen. Steigere Distanz und Ablenkungen (dich umdrehen, springen, Ball fallen lassen) ganz langsam."
       },
       {
-        name: "Stufe 3",
+        name: "Steigerung",
         description: "Dein Hund liegt auf seinem Platz, während draußen Geräusche oder Bewegungen passieren (Straßenlärm, vorbeigehende Menschen). Er bleibt entspannt liegen, bis du ihn freigibst."
       }
     ]
