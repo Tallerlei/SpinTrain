@@ -1,6 +1,9 @@
 # 🐾 SpinTrain
 
-**SpinTrain** is a dog training companion app that makes training sessions fun and varied. It uses a slot-machine-style spinning reel to randomly select a training exercise for you and your dog, helping you keep sessions fresh and engaging.
+**SpinTrain** is a mobile-first dog training companion with a slot-machine-style
+exercise picker. It contains 19 German-language exercises and progressive
+training stages for concentration, recall, impulse control, relaxation,
+coordination, and leash handling.
 
 ## 🎯 Purpose
 
@@ -8,11 +11,20 @@ Deciding what to train can be just as hard as the training itself. SpinTrain rem
 
 ## ✨ Features
 
-- **Random exercise picker** – Spin the reel to get a surprise training task
-- **Category filter** – Choose from Suchspiele, Impulskontrolle, Kommando, Tricks, Körper, or train across all categories
-- **Stage-based progress tracking** – Each exercise has multiple difficulty stages; your progress is saved locally in your browser
-- **Dark / Light mode** – Switch themes to suit your preference
-- **Works offline** – Progress is stored in localStorage, no account needed
+- **Random exercise picker** – Spin the reel to choose a task without manually
+  searching the list.
+- **Fair round-based pool** – A selected exercise is removed from the active
+  round. When every exercise in the category has appeared, the pool resets.
+- **Category filter** – Train across all 19 exercises or select Konzentration,
+  Rückruf, Impulskontrolle, Entspannung, Gymtricks, or Leinenführigkeit.
+- **Progressive stages** – Each exercise includes written setup, execution,
+  and progression steps. Mark a stage complete or move back a stage when a
+  simpler level is needed.
+- **Persistent progress** – Exercise stages, used-pool state, and theme choice
+  are stored in browser `localStorage`; no account is required.
+- **Focused interface** – The main screen centers on the spinning control,
+  with separate exercise and settings screens.
+- **Dark / light mode** – Switch themes from the settings screen.
 
 ## 🌐 Live App
 
@@ -29,7 +41,7 @@ Try SpinTrain directly in your browser:
 
 ```bash
 # Install dependencies
-npm install
+npm ci
 
 # Start the dev server
 npm run dev
@@ -37,6 +49,8 @@ npm run dev
 # Build for production
 npm run build
 ```
+
+The production output is written to `dist/`.
 
 ## 📂 Repository
 
